@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Task Manager</title>
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+
+<body>
+  <style>
+    body {
+      background-image: url(./images/background.png);
+
+    }
+  </style>
+  <!-- 🌈 Navbar -->
+  <nav class="navbar">
+    <div class="brand-logo">TASQUE</div>
+    <div class="nav-links">
+      <a href="./dashboard.html" onclick="navigateTo('dashboard')">Dashboard</a>
+      <a href="./mytask.html" onclick="navigateTo('mytasks')">My Tasks</a>
+      <a href="./Notification.html" onclick="navigateTo('notifications')">Notifications</a>
+      <a href="./profile.html" onclick="navigateTo('profile')">Profile</a>
+    </div>
+  </nav>
+
+  <div class="dashboard-content">
+    <h1 id="greeting"></h1>
+    <p id="quote" class="quote-text"></p>
+    <div class="stats">
+      <div class="stat-card">Completed Tasks: <span id="completedCount"></span></div>
+      <div class="stat-card">Pending Tasks: <span id="pendingCount"></span></div>
+      <div class="stat-card">Overdue: <span id="overdueCount"></span></div>
+    </div>
+  </div>
+
+  <script src="./script.js"></script>
+</body>
+
+<body>
+  <h2 id="greeting"></h2>
+  <script>
+    const user = JSON.parse(localStorage.getItem("activeUser"));
+    const name = user?.fullName || "User";
+
+    const hours = new Date().getHours();
+    let greet = "Hello";
+    if (hours < 12) greet = "Good Morning";
+    else if (hours < 18) greet = "Good Afternoon";
+    else greet = "Good Evening";
+
+    document.getElementById("greeting").textContent = `${greet}, ${name}!`;
+  </script>
+</body>
+
+</html>

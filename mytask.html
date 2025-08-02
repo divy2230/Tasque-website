@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Tasks - Tasque</title>
+  <link rel="stylesheet" href="./css/style.css" />
+  <style>
+    body {
+      background-image: url(./images/background.png);
+      background-size: cover;
+      background-repeat: no-repeat;
+      font-family: Arial, sans-serif;
+    }
+
+    .task-container {
+      border: 2px solid #ddd;
+      border-radius: 10px;
+      padding: 50px;
+      margin: 170px auto;
+      max-width: 400px;
+      background-color: #ffffffb0;
+      box-shadow: 0 0 15px rgba(160, 42, 42, 0.1);
+    }
+
+    .task-container input,
+    select,
+    button {
+      margin: 8px 0;
+      padding: 5px;
+      width: 100%;
+      font-size: 16px;
+    }
+
+    .task-item {
+      background: #f9f9f9;
+      padding: 20px;
+      margin: 5px 0;
+      border-left: 5px solid skyblue;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-radius: 6px;
+    }
+
+    .task-item.completed span {
+      text-decoration: line-through;
+      color: grey;
+    }
+
+    .task-item button {
+      background-color: transparent;
+      border: none;
+      font-size: 18px;
+      cursor: pointer;
+      color: red;
+    }
+  </style>
+</head>
+
+<body>
+  <nav class="navbar">
+    <div class="brand-logo">TASQUE</div>
+    <div class="nav-links">
+      <a href="./dashboard.html">Dashboard</a>
+      <a href="./mytask.html">My Tasks</a>
+      <a href="./Notification.html">Notifications</a>
+      <a href="./profile.html">Profile</a>
+    </div>
+  </nav>
+
+  <div class="task-container">
+    <h2>📝 My Tasks</h2>
+    <input type="text" id="taskInput" placeholder="Add a new task..." />
+    <input type="date" id="dueDate" />
+    <select id="priority">
+      <option value="Low">Low</option>
+      <option value="Medium">Medium</option>
+      <option value="High">High</option>
+    </select>
+    <button onclick="addTask()">Add</button>
+    <div id="taskList"></div>
+  </div>
+
+  <!-- ✅ This should point to your correct JS file path -->
+  <script src="./script.js"></script>
+</body>
+<script>
+  window.onload = function () {
+    displayTasks(); // Load the latest tasks
+  };
+</script>
+
+
+</html>

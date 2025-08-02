@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <link rel="stylesheet" href="./css/style.css">
+  <style>
+    body {
+      background-image: url(./images/background.png);
+    }
+
+    .nav-links a {
+      position: relative;
+      left: 50%;
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav class="navbar">
+    <div class="brand-logo">TASQUE</div>
+    <div class="nav-links">
+      <a href="./dashboard.html">Dashboard</a>
+      <a href="./mytask.html" onclick="navigateTo('mytasks')">My Tasks</a>
+      <a href="./Notification.html" onclick="navigateTo('notifications')">Notifications</a>
+      <a href="./profile.html" onclick="navigateTo('profile')">Profile</a>
+    </div>
+  </nav>
+
+  <div class="login-container">
+    <h2>Login</h2>
+    <input type="text" id="login-username" placeholder="Username">
+    <input type="password" id="login-password" placeholder="Password">
+    <button onclick="login()">Login</button>
+    <p>Don't have an account? <a href="./signup.html">Sign up</a></p>
+  </div>
+  <script src="./script.js"></script>
+
+</body>
+</html>

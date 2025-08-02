@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Notifications</title>
+  <link rel="stylesheet" href="./css/style.css">
+  <style>
+    
+  body {
+    background-image: url(./images/background.png);
+    font-family: 'Segoe UI', sans-serif;
+    margin: 0;
+    padding: 13%;
+  }
+
+  .notification-card{
+    position:relative;
+    bottom: 30%;
+    left: 20%;
+    padding: 10px;
+    width: 50%;
+  }
+
+  .title h2{
+    position: relative;
+    right: -20%; 
+  }
+</style>
+<nav class="navbar">
+      <div class="brand-logo">TASQUE</div>
+    <div class="nav-links">
+      <a href="./dashboard.html" onclick="navigateTo('dashboard')">Dashboard</a>
+      <a href="./mytask.html" onclick="navigateTo('mytasks')">My Tasks</a>
+      <a href="./Notification.html" onclick="navigateTo('notifications')">Notifications</a>
+      <a href="./profile.html" onclick="navigateTo('profile')">Profile</a>
+    </div>
+  </nav>
+ 
+</head>
+<body onload="loadNotifications()">
+ <div class="title"> <h2>🔔 Notifications</h2></div>
+  <div id="notificationBox" class="notification-card">
+    <!-- Notification content will be injected here -->
+  </div>
+  
+  <script src="./script.js"></script>
+  
+</body>
+</html>

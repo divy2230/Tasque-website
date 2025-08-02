@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>User Profile</title>
+  <link rel="stylesheet" href="./css/style.css">
+  <style>
+    body {
+      background-image: url(./images/background.png);
+      opacity: 1;
+      transition: opacity 0.5s ease-in-out;
+    }
+
+    .profile-container {
+      background: white;
+      padding: 50px;
+      border-radius: 15px;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+      width: 50%;
+      max-width: 400px;
+      text-align: center;
+      position: relative;
+      bottom: -10%;
+    }
+
+    .profile-photo {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid #ddf1de;
+      margin-bottom: 15px;
+    }
+
+    input[type="file"] {
+      margin-bottom: 20px;
+
+    }
+
+    input {
+      width: 90%;
+      padding: 10px;
+      margin: 10px 0;
+      border: 1px solid#ffb6c1;
+      border-radius: 8px;
+      font-size: 15px;
+    }
+
+    button {
+      width: 95%;
+      padding: 10px;
+      margin-top: 10px;
+      background-color: #4CAF50;
+      color: white;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #45a049;
+    }
+
+    #userEmail,
+    #userFullName {
+      text-align: center;
+    }
+
+    #logoutBtn {
+      position: relative;
+      bottom: 46%;
+      z-index: 1000;
+      padding: 10px;
+      width: 80px;
+      background-color: #ff4d4d;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+
+    }
+
+    #logoutBtn:hover {
+      background-color: #e60000;
+    }
+
+    .nav-links a {
+      position: relative;
+      left: 10%;
+    }
+  </style>
+</head>
+
+<body>
+  <nav class="navbar">
+    <div class="nav-title">
+      <div class="brand-logo">TASQUE</div>
+    </div>
+    <div class="nav-links">
+      <a href="./dashboard.html" onclick="navigateTo('dashboard')">Dashboard</a>
+      <a href="./mytask.html" onclick="navigateTo('mytasks')">My Tasks</a>
+      <a href="./Notification.html" onclick="navigateTo('notifications')">Notifications</a>
+      <a href="./profile.html" onclick="navigateTo('profile')">Profile</a>
+    </div>
+
+  </nav>
+
+  <div class="profile-container">
+    <img id="profileImage" class="profile-photo" src="default-avatar.png" alt="Profile Photo" />
+    <input type="file" id="photoInput" accept="image/*" />
+    <input type="text" id="editFullName" placeholder="Full Name" />
+    <input type="email" id="editEmail" placeholder="Email" />
+    <input type="password" id="editPassword" placeholder="Password" />
+    <button onclick="saveProfile()">Save Changes</button>
+  </div>
+
+  <!-- Add this where appropriate in your profile page -->
+  <button id="logoutBtn">Logout</button>
+
+
+  <script>
+    const user = localStorage.getItem('loggedInUser');
+
+    window.onload = function () {
+      const data = JSON.parse(localStorage.getItem(user + '_profile')) || {};
+      if (data.fullName) document.getElementById('editFullName').value = data.fullName;
+      if (data.email) document.getElementById('editEmail').value = data.email;
+      if (data.password) document.getElementById('editPassword').value = data.password;
+      if (data.photo) document.getElementById('profileImage').src = data.photo;
+    };
+
+    document.getElementById('photoInput').addEventListener('change', function (event) {
+      const reader = new FileReader();
+      reader.onload = function () {
+        document.getElementById('profileImage').src = reader.result;
+      };
+      if (event.target.files[0]) {
+        reader.readAsDataURL(event.target.files[0]);
+      }
+    });
+
+    function saveProfile() {
+      const fullName = document.getElementById('editFullName').value.trim();
+      const email = document.getElementById('editEmail').value.trim();
+      const password = document.getElementById('editPassword').value.trim();
+      const photo = document.getElementById('profileImage').src;
+
+      const profileData = { fullName, email, password, photo };
+      localStorage.setItem(user + '_profile', JSON.stringify(profileData));
+      alert("Profile updated successfully!");
+    }
+
+    document.getElementById('logoutBtn').addEventListener('click', function () {
+      // Optional: Remove user session or data
+      localStorage.removeItem('loggedInUser'); // assuming you're storing current login user like this
+
+      // Redirect to login page
+      window.location.href = 'index.html'; // adjust the filename if needed
+    });
+
+  </script>
+</body>
+
+
+</html>
+
+
